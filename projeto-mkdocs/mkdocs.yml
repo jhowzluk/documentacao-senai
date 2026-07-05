@@ -1,0 +1,41 @@
+site_name: Documentação do Meu Projeto
+site_description: Central de documentação técnica criada com MkDocs e tema Material
+
+theme:
+  name: material
+  language: pt-BR
+  palette:
+    # Cores customizadas: primária deep-purple e destaque amber
+    primary: deep-purple
+    accent: amber
+  features:
+    - navigation.sections
+    - content.code.copy
+    - navigation.top
+
+nav:
+  - Início: index.md
+  - Sobre: sobre.md
+  - Guia do Usuário: guia.md
+  - API de Produtos:
+      - Visão geral: api/index.md
+      - Referência Interativa: api/swagger-ui/index.html
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.opinionated_mermaid
+  - toc:
+      permalink: true
+
+plugins:
+  - search

@@ -1,0 +1,85 @@
+openapi: 3.0.0
+info:
+  title: API de Produtos
+  version: 1.0.0
+  description: API fictícia para gerenciar os produtos de uma loja (Módulo 06 / Módulo 07).
+paths:
+  /produtos:
+    get:
+      summary: Lista todos os produtos
+      description: Retorna um array contendo todos os produtos cadastrados no catálogo.
+      responses:
+        "200":
+          description: Lista de produtos retornada com sucesso
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Produto"
+    post:
+      summary: Cria um novo produto
+      description: Cadastra um novo produto no banco de dados e retorna o objeto criado.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Produto"
+      responses:
+        "201":
+          description: Produto criado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Produto"
+  /produtos/{id}:
+    put:
+      summary: Atualiza um produto existente
+      description: Atualiza os dados de um produto existente baseado no ID fornecido na URL.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID numérico do produto
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Produto"
+      responses:
+        "200":
+          description: Produto atualizado com sucesso
+    delete:
+      summary: Exclui um produto (Módulo 06 - Exercício 5)
+      description: Remove permanentemente um produto do catálogo pelo ID informado na URL.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID numérico do produto a ser excluído
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Produto excluído com sucesso (sem retorno de conteúdo no body)
+components:
+  schemas:
+    Produto:
+      type: object
+      required:
+        - nome
+        - preco
+      properties:
+        id:
+          type: integer
+          example: 1
+        nome:
+          type: string
+          example: "Teclado Mecânico"
+        preco:
+          type: number
+          example: 249.90
